@@ -28,7 +28,9 @@
 | 요약·회의 화면 | 핵심 요약·주제별 논의·확정 결정·할 일·확인할 사항, 발언 근거 조회, 긴 전사 분할 처리, 내부 스크롤 전사·고정 요약 사이드바 |
 | 사용량·보관 | Codex 계정 잔여율·갱신 시간 조회, 회의당 전사 시간, 녹음 보관 주기, DB·녹음 백업/복원 |
 
-2026-11-27 운영 Docker 배포 후 합성 한국어 GPU 전사와 Codex 구독 요약, DOCX·HWP·PDF 생성을 확인했다. 자동 회귀 테스트는 가짜 공급자를 사용한다. Whisper는 발언 시각을 생성하며 화자는 미정으로 저장한다. 한국어 인식률과 구간별 자막 지연은 실제 회의에서 검증할 항목이다. 자세한 상태는 [개발 계획](docs/08-IMPLEMENTATION-PLAN.md), 증거와 한계는 [테스트·검증](docs/07-TEST-AND-EVAL.md)에 둔다.
+Spring Boot 4.0.10 전환 후 임시 PostgreSQL에서 기존 마이그레이션 14개의 체크섬이 유지되는 것을 확인했다. 합성 녹음 업로드 후 요약에 실패해도 재시도하면 이미 저장한 전사를 재사용했다. 2026-11-27에는 합성 한국어 음성의 Windows GPU Whisper 전사, Codex 브리지 요약, DOCX·HWP·PDF 생성을 확인했다. 이번 업데이트에서는 해당 연동과 실제 휴대폰의 Tailscale 접속을 재검증하지 않았다. [테스트 결과와 재현 방법](docs/07-TEST-AND-EVAL.md)
+
+Whisper는 발언 시각을 생성하며 화자는 미정으로 저장한다. 실제 회의의 한국어 인식률과 구간별 자막 지연은 별도 검증 대상이다. [개발 계획](docs/08-IMPLEMENTATION-PLAN.md)
 
 ## 구조와 설계
 
@@ -64,8 +66,8 @@ flowchart LR
 | 계층 | 기술 |
 |---|---|
 | 웹 | React 18, TypeScript, Vite, Tailwind CSS |
-| 서버 | Java 21, Spring Boot 3.5, REST, WebSocket |
-| 저장 | PostgreSQL 17, Flyway, 로컬 녹음 파일 |
+| 서버 | Java 21, Spring Boot 4.0.10, REST, WebSocket |
+| 저장 | PostgreSQL 17, Flyway 11.14.1, 로컬 녹음 파일 |
 | 음성 전사 | faster-whisper large-v3 · CUDA int8/FP16 · 한국어 |
 | 요약·교정 | Windows Node.js bridge → Codex CLI → GPT-6.2 Sol, ChatGPT 로그인 |
 | 운영 | Docker Compose, Tailscale Serve의 비공개 HTTPS |
