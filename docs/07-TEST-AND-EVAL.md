@@ -1,5 +1,12 @@
 # 07. 테스트와 검증
 
+## 2026-12-04 · Spring Boot 4.0.10 전환
+
+- 임시 PostgreSQL 17.11에 기존 3.5.16 JAR를 기동해 V1~V14를 적용하고, 같은 DB에 4.0.10 JAR를 기동했다. 새 API는 `spring-boot-starter-flyway`와 `flyway-database-postgresql`을 사용한다. 전후 14개 마이그레이션의 버전과 체크섬이 일치했고 두 JAR 모두 `GET /actuator/health`에 HTTP 200을 반환했다.
+- 합성 녹음과 가짜 공급자로 업로드 → 요약 실패 → 재시도 성공을 확인했다. 재시도할 때 전사는 총 한 번만 실행됐다. 녹음 청크 쓰기와 조립에 실패한 뒤 재시도하는 테스트도 통과했다.
+- JDK 21, FFmpeg와 임시 PostgreSQL을 준비하고 `apps/api`에서 `.\mvnw.cmd -B -ntp clean verify`를 실행했다. 252개 중 PostgreSQL 테스트 18개를 포함해 250개가 통과했다. Windows의 링크 생성 권한이 필요한 2개는 건너뛰었다. `apps/web`에서는 `npm ci`, `npm test`(34개 통과), `npm run build`가 성공했다.
+- 이 전환 시험에서 Windows GPU Whisper·Codex 브리지를 연결하거나 실제 휴대폰에서 Tailscale로 접속하지 않았다. 아래 11월 기록은 이전 버전에서 수행한 검증이다.
+
 ## 2026-11-27 · 녹음 업로드, 요약 진행률, 로컬 Whisper
 
 - 웹은 Vitest 34개, lint, build 통과. Codex bridge 테스트 4개 통과, 운영 테스트 19개 통과·조건부 제외 2개. Compose의 Whisper 및 Tailscale 병합 설정 검사 통과.
