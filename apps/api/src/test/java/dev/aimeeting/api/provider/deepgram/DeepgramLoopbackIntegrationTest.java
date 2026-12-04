@@ -44,7 +44,7 @@ import org.springframework.web.socket.server.HandshakeInterceptor;
 @SpringBootTest(classes = DeepgramLoopbackIntegrationTest.FakeServer.class,
         webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
         properties = {"server.address=127.0.0.1",
-                "spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration,org.springframework.boot.autoconfigure.flyway.FlywayAutoConfiguration"})
+                "spring.autoconfigure.exclude=org.springframework.boot.jdbc.autoconfigure.DataSourceAutoConfiguration,org.springframework.boot.flyway.autoconfigure.FlywayAutoConfiguration"})
 @ActiveProfiles("deepgram-loopback-test")
 class DeepgramLoopbackIntegrationTest {
     @LocalServerPort int port;
